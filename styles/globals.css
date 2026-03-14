@@ -1,0 +1,631 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@400;500&display=swap");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#__next {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Tree node animations ───────────────────────────── */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50%       { opacity: 1;    transform: scale(1.4); }
+}
+@keyframes rise {
+  0%   { transform: translateY(0)     scale(1);  opacity: 0.8; }
+  100% { transform: translateY(-120px) scale(0.2); opacity: 0; }
+}
+@keyframes leafSway {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-2deg) scale(1); }
+  50%      { transform: translate(-50%, -50%) rotate(2deg)  scale(1.04); }
+}
+@keyframes crownPulse {
+  0%, 100% { filter: drop-shadow(0 0 12px #ffd700) drop-shadow(0 0 30px #ff8c00); }
+  50%      { filter: drop-shadow(0 0 25px #ffd700) drop-shadow(0 0 60px #ff8c00) drop-shadow(0 0 80px #ffaa00); }
+}
+@keyframes nodeGlow {
+  0%, 100% { box-shadow: 0 0 15px var(--ng, #fff4), 0 4px 20px #0008; }
+  50%      { box-shadow: 0 0 35px var(--ng, #fff8), 0 4px 30px #0006, 0 0 60px var(--ng, #fff2); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+@keyframes lockedPulse {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.65; }
+}
+@keyframes divineRing {
+  0%   { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ── Pyrotechnics ───────────────────────────────────── */
+@keyframes fireworkParticle {
+  0%   { transform: translate(0, 0)                    scale(1);   opacity: 1; }
+  80%  {                                                            opacity: 0.8; }
+  100% { transform: translate(var(--fx), var(--fy))   scale(0.1); opacity: 0; }
+}
+@keyframes fireworkStar {
+  0%   { transform: translate(0, 0)                  scale(1)   rotate(0deg);   opacity: 1; }
+  100% { transform: translate(var(--fx), var(--fy)) scale(0)   rotate(360deg); opacity: 0; }
+}
+@keyframes sparkleRing {
+  0%   { transform: translate(0, 0)                  scale(1);   opacity: 1; }
+  100% { transform: translate(var(--sx), var(--sy)) scale(0);   opacity: 0; }
+}
+@keyframes grandBurst {
+  0%   { transform: translate(0, 0)                  scale(1);   opacity: 1; }
+  100% { transform: translate(var(--gx), var(--gy)) scale(0.1); opacity: 0; }
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(-20px)   translateX(0)           rotate(0deg);          opacity: 1; }
+  100% { transform: translateY(110vh)   translateX(var(--cx))   rotate(var(--cr));     opacity: 0; }
+}
+
+/* ── Battle popup ───────────────────────────────────── */
+@keyframes screenShakeBattle {
+  0%, 100% { transform: translate(0, 0); }
+  10%  { transform: translate(-8px, -4px) rotate(-0.5deg); }
+  20%  { transform: translate( 8px,  4px) rotate( 0.5deg); }
+  30%  { transform: translate(-6px,  6px); }
+  40%  { transform: translate( 6px, -6px); }
+  50%  { transform: translate(-4px,  2px); }
+  60%  { transform: translate( 4px, -2px); }
+  70%  { transform: translate(-2px,  4px); }
+  80%  { transform: translate( 2px, -4px); }
+  90%  { transform: translate(-1px,  1px); }
+}
+@keyframes crackAppear {
+  0%   { opacity: 0; transform: scaleX(0); }
+  100% { opacity: 1; transform: scaleX(1); }
+}
+@keyframes bloodDrip {
+  0%   { transform: translateY(-20px) scaleY(0.3); opacity: 1; }
+  60%  { opacity: 1; }
+  100% { transform: translateY(110vh)  scaleY(1.8); opacity: 0; }
+}
+@keyframes overlayPulseBattle {
+  0%, 100% { background: rgba(80,  0, 0, 0.85); }
+  50%      { background: rgba(100, 0, 0, 0.92); }
+}
+@keyframes battlePopIn {
+  0%   { opacity: 0; transform: scale(1.4)  translateY(-30px); }
+  60%  {             transform: scale(0.97) translateY(4px); }
+  100% { opacity: 1; transform: scale(1)    translateY(0); }
+}
+@keyframes flickerTextB {
+  0%, 100% { opacity: 1;    text-shadow: 0 0 20px #ff2200, 0 0 40px #ff0000, 0 0 80px #880000; }
+  25%      { opacity: 0.85; }
+  50%      { opacity: 1;    text-shadow: 0 0 30px #ff4400, 0 0 60px #ff0000; }
+  75%      { opacity: 0.9; }
+}
+@keyframes warDrumPulseB {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.02); }
+}
+@keyframes swordSlashB {
+  0%   { opacity: 0; transform: translate(-60px, 60px) rotate(-45deg) scaleX(0); }
+  40%  { opacity: 1; transform: translate(0, 0)         rotate(-45deg) scaleX(1); }
+  100% { opacity: 0; transform: translate(60px, -60px)  rotate(-45deg) scaleX(1); }
+}
+@keyframes emberFloatB {
+  0%   { transform: translateY(0)    scale(1);   opacity: 1; }
+  100% { transform: translateY(-80px) translateX(var(--ex)) scale(0.1); opacity: 0; }
+}
+@keyframes skullFloatB {
+  0%, 100% { transform: translateY(0)   rotate(-3deg); }
+  50%      { transform: translateY(-8px) rotate( 3deg); }
+}
+
+/* ── Final chapter popup ────────────────────────────── */
+@keyframes finalShake {
+  0%, 100% { transform: translate(0, 0); }
+  8%   { transform: translate(-12px, -6px) rotate(-1deg); }
+  16%  { transform: translate( 12px,  6px) rotate( 1deg); }
+  24%  { transform: translate( -9px,  9px) rotate(-0.7deg); }
+  32%  { transform: translate(  9px, -9px) rotate( 0.7deg); }
+  40%  { transform: translate( -6px,  4px); }
+  48%  { transform: translate(  6px, -4px); }
+  56%  { transform: translate( -3px,  6px); }
+  64%  { transform: translate(  3px, -6px); }
+  72%  { transform: translate( -1px,  2px); }
+  80%  { transform: translate(  1px, -2px); }
+}
+@keyframes eyePupilPulse {
+  0%, 100% { transform: scale(1);    filter: drop-shadow(0 0 12px #ff0000); }
+  50%      { transform: scale(1.15); filter: drop-shadow(0 0 25px #ff2200) drop-shadow(0 0 60px #cc0000); }
+}
+@keyframes popupMaterialize {
+  0%   { opacity: 0; transform: scale(0.6)  translateY(60px);  filter: blur(20px); }
+  60%  {             transform: scale(1.03) translateY(-6px);  filter: blur(0px); }
+  100% { opacity: 1; transform: scale(1)    translateY(0);     filter: blur(0px); }
+}
+@keyframes borderCrawl {
+  0%   { background-position:   0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes doomFlicker {
+  0%, 100% { opacity: 1;    text-shadow: 0 0 20px #ff0000, 0 0 50px #880000; }
+  15%      { opacity: 0.7;  text-shadow: 0 0  8px #ff0000; }
+  50%      { opacity: 1;    text-shadow: 0 0 35px #ff3300, 0 0 70px #aa0000; }
+  85%      { opacity: 0.6;  text-shadow: 0 0  5px #ff0000; }
+}
+@keyframes smokeRise {
+  0%   { transform: translateY(0)      scale(1) rotate(0deg);           opacity: 0.6; }
+  100% { transform: translateY(-180px) scale(3) rotate(var(--sr));      opacity: 0; }
+}
+@keyframes ashFallFinal {
+  0%   { transform: translateY(-10px) rotate(0deg);                      opacity: 0.9; }
+  100% { transform: translateY(105vh) translateX(var(--ax)) rotate(var(--ar)); opacity: 0; }
+}
+@keyframes bloodPoolSpread {
+  0%   { transform: translateX(-50%) scaleX(0); opacity: 0; }
+  100% { transform: translateX(-50%) scaleX(1); opacity: 1; }
+}
+@keyframes skullBob {
+  0%, 100% { transform: translateY(0)   rotate(-4deg); }
+  50%      { transform: translateY(-12px) rotate( 4deg); }
+}
+@keyframes crackSpread {
+  0%   { opacity: 0; transform: scaleX(0) scaleY(0); }
+  100% { opacity: 1; transform: scaleX(1) scaleY(1); }
+}
+@keyframes redPulseVignette {
+  0%, 100% { box-shadow: inset 0 0 150px 60px  rgba(120, 0, 0, 0.8); }
+  50%      { box-shadow: inset 0 0 200px 100px rgba(160, 0, 0, 0.95); }
+}
+@keyframes warningBlink {
+  0%, 49%  { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes chainRattle {
+  0%, 100% { transform: rotate(-2deg) translateX(0); }
+  25%      { transform: rotate( 2deg) translateX( 4px); }
+  75%      { transform: rotate(-2deg) translateX(-4px); }
+}
+@keyframes finalGlow {
+  0%, 100% { box-shadow: 0 0 40px #8b000088, 0 0  80px #44000066, inset 0 0 30px #ff000011; }
+  50%      { box-shadow: 0 0 70px #cc0000aa, 0 0 140px #88000088, inset 0 0 50px #ff000022; }
+}
+@keyframes countdownNumber {
+  0%   { transform: scale(2.5) translateY(0);    opacity: 1; }
+  100% { transform: scale(0.3) translateY(-40px); opacity: 0; }
+}
+@keyframes yudhiFloat {
+  0%, 100% { transform: translateY(0)    scale(1.02); }
+  50%      { transform: translateY(-10px) scale(1); }
+}
+
+/* ── Book modal ─────────────────────────────────────── */
+.book-wrap { perspective: 1800px; transform-style: preserve-3d; }
+.book {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.book.closed { transform: rotateY(-80deg) scale(0.7); }
+.book.open   { transform: rotateY(0deg)   scale(1); }
+
+.left-page {
+  position: absolute; right: 50%; top: 0; bottom: 0; width: 50%;
+  transform-origin: right center;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.book.closed .left-page  { transform: rotateY(-160deg); }
+.book.open   .left-page  { transform: rotateY(0deg); }
+
+.right-page {
+  position: absolute; left: 50%; top: 0; bottom: 0; width: 50%;
+  transform-origin: left center;
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.book.closed .right-page { transform: rotateY(160deg); }
+.book.open   .right-page { transform: rotateY(0deg); }
+
+.page-inner       { width: 100%; height: 100%; backface-visibility: hidden; overflow: hidden; }
+.parchment-left   { border-radius: 8px 0 0 8px; }
+.parchment-right  { border-radius: 0 8px 8px 0; }
+
+@keyframes inkAppear {
+  0%   { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes runeFloat {
+  0%, 100% { transform: translateY(0)   rotate(-2deg); opacity: 0.04; }
+  50%      { transform: translateY(-6px) rotate( 2deg); opacity: 0.07; }
+}
+@keyframes charFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+.ink-text          { animation: inkAppear 0.5s ease both; }
+.ink-delay-1       { animation-delay: 0.35s; }
+.ink-delay-2       { animation-delay: 0.50s; }
+.ink-delay-3       { animation-delay: 0.65s; }
+.ink-delay-4       { animation-delay: 0.80s; }
+.ink-delay-5       { animation-delay: 0.95s; }
+
+/* ── Interactive buttons ────────────────────────────── */
+.node-btn {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s;
+  cursor: pointer;
+}
+.node-btn:hover:not(.locked) {
+  transform: translate(-50%, -50%) scale(1.12) !important;
+  filter: brightness(1.2);
+}
+.node-btn.locked { cursor: not-allowed; animation: lockedPulse 2.5s infinite; }
+
+.close-btn:hover    { background: rgba(255, 255, 255, 0.12) !important; color: #c8a060 !important; }
+.complete-btn       { transition: filter 0.2s, transform 0.2s; }
+.complete-btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+
+.battle-btn-b { transition: all 0.2s; }
+.battle-btn-b:hover {
+  background: linear-gradient(135deg, #ff3300, #aa0000) !important;
+  box-shadow: 0 0 30px #ff0000 !important;
+  transform: translateY(-2px) scale(1.03);
+}
+
+.enter-doom-btn { transition: all 0.25s ease; }
+.enter-doom-btn:hover {
+  background: linear-gradient(135deg, #ff0000, #660000) !important;
+  box-shadow: 0 0 50px #ff0000, 0 0 100px #660000 !important;
+  transform: translateY(-3px) scale(1.04) !important;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   ── VICTORY POPUP  (shown after every level) ──────────
+   Bold dark header, warm parchment body, gold borders.
+   No glow. Minimal but striking.
+   ═══════════════════════════════════════════════════════ */
+
+/* --  CSS variables for the victory theme  -- */
+:root {
+  --v-bg:          #fdf8f0;          /* warm off-white parchment              */
+  --v-bg2:         #f5ede0;          /* subtle second pane                    */
+  --v-accent:      #c4873a;          /* warm amber – primary accent           */
+  --v-accent2:     #7a9e6e;          /* sage green – secondary accent         */
+  --v-gold:        #d4a843;          /* muted gold for ornament strokes       */
+  --v-text:        #3a2e24;          /* dark warm brown                       */
+  --v-text-light:  #7a6a58;          /* lighter body text                     */
+  --v-border:      #c4873a44;        /* semi-transparent border               */
+  --v-overlay:     rgba(20, 14, 8, 0.55);
+}
+
+/* ── Overlay backdrop ── */
+.victory-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--v-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: victoryOverlayIn 0.35s ease both;
+}
+
+@keyframes victoryOverlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Main card ── */
+.victory-popup {
+  position: relative;
+  width: min(480px, 92vw);
+  background: var(--v-bg);
+  border-radius: 4px;
+  padding: 0;
+  overflow: visible;          /* let corner ornaments bleed out */
+  animation: victoryCardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes victoryCardIn {
+  0%   { opacity: 0; transform: translateY(28px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+/* ── Outer thin border frame ── */
+.victory-popup::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 5px;
+  border: 1.5px solid var(--v-gold);
+  pointer-events: none;
+}
+
+/* ── Inner inset border (double-line feel) ── */
+.victory-popup::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: 2px;
+  border: 1px solid var(--v-border);
+  pointer-events: none;
+}
+
+/* ── Corner ornaments ── */
+.victory-popup .v-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  z-index: 10;
+}
+.victory-popup .v-corner svg {
+  width: 100%;
+  height: 100%;
+  color: var(--v-gold);
+}
+.victory-popup .v-corner--tl { top: -8px;  left: -8px; }
+.victory-popup .v-corner--tr { top: -8px;  right: -8px; transform: scaleX(-1); }
+.victory-popup .v-corner--bl { bottom: -8px; left: -8px; transform: scaleY(-1); }
+.victory-popup .v-corner--br { bottom: -8px; right: -8px; transform: scale(-1); }
+
+/* ── Header band ── */
+.victory-header {
+  background: var(--v-bg2);
+  border-bottom: 1px solid var(--v-gold);
+  padding: 20px 28px 16px;
+  text-align: center;
+}
+
+/* Trophy / icon row */
+.victory-trophy {
+  font-size: 2.6rem;
+  line-height: 1;
+  margin-bottom: 6px;
+  animation: trophyBounceIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+
+@keyframes trophyBounceIn {
+  0%   { opacity: 0; transform: scale(0.4) translateY(12px); }
+  100% { opacity: 1; transform: scale(1)   translateY(0); }
+}
+
+/* "LEVEL COMPLETE" label */
+.victory-label {
+  font-family: 'Cinzel', serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--v-accent);
+  margin-bottom: 4px;
+  animation: victoryFadeUp 0.5s ease 0.35s both;
+}
+
+/* Level name / big title */
+.victory-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.1rem, 3vw, 1.55rem);
+  font-weight: 700;
+  color: var(--v-text);
+  line-height: 1.25;
+  animation: victoryFadeUp 0.5s ease 0.45s both;
+}
+
+/* Thin divider between header and body */
+.victory-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 28px;
+  margin: 14px 0 0;
+  opacity: 0;
+  animation: victoryFadeIn 0.4s ease 0.55s forwards;
+}
+.victory-divider::before,
+.victory-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--v-gold);
+  opacity: 0.5;
+}
+.victory-divider-diamond {
+  width: 6px;
+  height: 6px;
+  background: var(--v-gold);
+  transform: rotate(45deg);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+/* ── Body ── */
+.victory-body {
+  padding: 18px 28px 20px;
+}
+
+/* Stats row (XP, time, stars etc.) */
+.victory-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+  animation: victoryFadeUp 0.5s ease 0.6s both;
+}
+
+.victory-stat {
+  background: var(--v-bg2);
+  border: 1px solid var(--v-border);
+  border-radius: 3px;
+  padding: 10px 8px;
+  text-align: center;
+}
+
+.victory-stat-value {
+  font-family: 'Cinzel', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--v-accent);
+  line-height: 1;
+  display: block;
+}
+
+.victory-stat-label {
+  font-family: 'EB Garamond', serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v-text-light);
+  margin-top: 3px;
+  display: block;
+}
+
+/* Flavour / quote text */
+.victory-quote {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--v-text-light);
+  text-align: center;
+  line-height: 1.6;
+  padding: 0 8px;
+  margin-bottom: 18px;
+  animation: victoryFadeUp 0.5s ease 0.7s both;
+}
+.victory-quote::before { content: '\201C'; }
+.victory-quote::after  { content: '\201D'; }
+
+/* Stars row */
+.victory-stars {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  animation: victoryFadeUp 0.5s ease 0.65s both;
+}
+
+.victory-star {
+  font-size: 1.5rem;
+  color: #ddd;
+  transition: color 0.3s, transform 0.3s;
+}
+.victory-star.earned {
+  color: var(--v-gold);
+  animation: starPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.victory-star.earned:nth-child(1) { animation-delay: 0.75s; }
+.victory-star.earned:nth-child(2) { animation-delay: 0.88s; }
+.victory-star.earned:nth-child(3) { animation-delay: 1.01s; }
+
+@keyframes starPop {
+  0%   { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ── Footer buttons ── */
+.victory-footer {
+  display: flex;
+  gap: 10px;
+  padding: 0 28px 22px;
+  animation: victoryFadeUp 0.5s ease 0.8s both;
+}
+
+/* "Continue" primary CTA */
+.victory-btn-primary {
+  flex: 1;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fdf8f0;
+  background: var(--v-accent);
+  border: none;
+  border-radius: 3px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.18s;
+  position: relative;
+  overflow: hidden;
+}
+.victory-btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  border: 1px solid rgba(255,255,255,0.2);
+  pointer-events: none;
+}
+.victory-btn-primary:hover {
+  background: #b5773a;
+  transform: translateY(-1px);
+}
+.victory-btn-primary:active { transform: translateY(0); }
+
+/* "Replay" secondary button */
+.victory-btn-secondary {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v-accent);
+  background: transparent;
+  border: 1.5px solid var(--v-gold);
+  border-radius: 3px;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.18s;
+}
+.victory-btn-secondary:hover {
+  background: var(--v-bg2);
+  transform: translateY(-1px);
+}
+.victory-btn-secondary:active { transform: translateY(0); }
+
+/* ── Shared fade-up helper keyframe ── */
+@keyframes victoryFadeUp {
+  0%   { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes victoryFadeIn {
+  to { opacity: 1; }
+}
+
+/* ── Confetti particles (light palette) ── */
+.v-confetti-piece {
+  position: fixed;
+  top: 0;
+  width: 7px;
+  border-radius: 1px;
+  opacity: 0;
+  animation: vConfettiFall linear forwards;
+  pointer-events: none;
+  z-index: 1100;
+}
+
+@keyframes vConfettiFall {
+  0%   { transform: translateY(-20px) translateX(0) rotate(0deg);        opacity: 1; }
+  100% { transform: translateY(105vh) translateX(var(--cx)) rotate(var(--cr)); opacity: 0; }
+}
+
+/* Confetti color variants – amber, sage, gold, sky, blush */
+.v-confetti-piece:nth-child(5n+1)  { background: #c4873a; height: 14px; }
+.v-confetti-piece:nth-child(5n+2)  { background: #7a9e6e; height: 10px; width: 5px; border-radius: 50%; }
+.v-confetti-piece:nth-child(5n+3)  { background: #d4a843; height: 12px; }
+.v-confetti-piece:nth-child(5n+4)  { background: #6eaab5; height: 9px;  width: 9px; border-radius: 50%; }
+.v-confetti-piece:nth-child(5n+5)  { background: #c4878a; height: 11px; width: 5px; }
